@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLO 앱 리뷰 VOC 분석 보고서</title>
 <style>
   /* Layout: A4 portrait, one analysis stage per page; figure first, then a few key findings. */
@@ -56,6 +57,17 @@
   .tag { display: inline-block; font-family: Consolas, monospace; font-size: 7.8pt; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-right: 4px; }
   .cover-meta td { border: 0; padding: 3px 0; }
   .cover-meta td:first-child { color: var(--muted); width: 70px; }
+  /* Screen only: show each A4 page as a centered sheet so lines and charts stay readable. */
+  @media screen {
+    body { background: #eef1f5; padding: 32px 16px; font-size: 14.5px; }
+    .page { max-width: 820px; margin: 0 auto 28px; background: #fff; padding: 40px 48px; border-radius: 10px; box-shadow: 0 1px 3px rgba(31, 36, 48, .08), 0 6px 24px rgba(31, 36, 48, .06); }
+    figure img { max-width: 100%; }
+  }
+  @media screen and (max-width: 640px) {
+    body { padding: 12px 8px; }
+    .page { padding: 22px 18px; border-radius: 8px; }
+    .grid2, .grid3, .flow { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
