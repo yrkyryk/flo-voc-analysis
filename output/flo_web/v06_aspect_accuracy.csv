@@ -1,0 +1,7 @@
+group,reviews,manual_mentions,ai_mentions,tp,fp,fn,precision,recall,f1,exact_reviews
+all,50,52,57,46,11,6,80.7,88.5,84.4,37
+praise,50,10,10,8,2,2,80.0,80.0,80.0,46
+complaint,50,42,47,38,9,4,80.9,90.5,85.4,40
+FLO,17,19,23,17,6,2,73.9,89.5,81.0,11
+Melon,17,20,18,17,1,3,94.4,85.0,89.5,14
+Spotify,16,13,16,12,4,1,75.0,92.3,82.8,12

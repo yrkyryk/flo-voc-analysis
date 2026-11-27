@@ -1,0 +1,5 @@
+﻿field,n,matches,accuracy_pct,kappa
+category,100,72,72.0,0.67
+sentiment,100,88,88.0,0.76
+urgency,100,62,62.0,0.4
+churn_signal,100,98,98.0,0.85

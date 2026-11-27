@@ -1,0 +1,4 @@
+key,label,avg_rating,reviews,billing_reviews,one_star,one_star_billing,billing_share_of_one_star
+base,다른 분기,2.91,896,57,320,43,13.4
+q3_without_billing,"3분기, 결제 리뷰 빼면",2.45,38,0,16,0,
+q3,3분기 실제,2.15,48,10,26,10,38.5

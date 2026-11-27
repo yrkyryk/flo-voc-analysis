@@ -1,0 +1,16 @@
+app_name,theme,label,positive_reviews,share_pct
+FLO,discovery,추천·발견,195,7.7
+FLO,easy,편리함,195,9.7
+FLO,free_full,무료·전곡 재생,195,2.1
+FLO,playlist,플레이리스트,195,12.8
+FLO,sound,음질,195,4.1
+Melon,discovery,추천·발견,325,3.7
+Melon,easy,편리함,325,6.8
+Melon,free_full,무료·전곡 재생,325,3.4
+Melon,playlist,플레이리스트,325,3.4
+Melon,sound,음질,325,2.2
+Spotify,discovery,추천·발견,1757,6.2
+Spotify,easy,편리함,1757,7.4
+Spotify,free_full,무료·전곡 재생,1757,13.5
+Spotify,playlist,플레이리스트,1757,2.2
+Spotify,sound,음질,1757,5.1

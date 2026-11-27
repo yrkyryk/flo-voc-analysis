@@ -1,0 +1,13 @@
+app_name,theme,label,billing_reviews,share_pct
+FLO,promo,프로모션·체험 조건,15,53.3
+FLO,auto_charge,모르는 자동결제,15,13.3
+FLO,cancel,해지가 어렵다,15,6.7
+FLO,price,가격·인상,15,0.0
+Melon,cancel,해지가 어렵다,102,25.5
+Melon,promo,프로모션·체험 조건,102,7.8
+Melon,auto_charge,모르는 자동결제,102,6.9
+Melon,price,가격·인상,102,5.9
+Spotify,promo,프로모션·체험 조건,169,9.5
+Spotify,price,가격·인상,169,8.3
+Spotify,cancel,해지가 어렵다,169,3.0
+Spotify,auto_charge,모르는 자동결제,169,1.2

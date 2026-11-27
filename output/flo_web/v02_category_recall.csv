@@ -1,0 +1,11 @@
+my_category,n,recall
+feature_ui,32,56.2
+playback,22,90.9
+praise,14,92.9
+other,10,40.0
+catalog,9,66.7
+billing,9,77.8
+account,1,100.0
+device,1,100.0
+library,1,100.0
+recommendation,1,100.0

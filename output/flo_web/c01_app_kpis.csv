@@ -1,0 +1,4 @@
+app_name,reviews,avg_rating,one_star_pct,negative_pct,high_urgency_pct,churn_signal_pct,reply_rate_pct
+FLO,138,2.74,41.3,58.7,8.0,7.2,99.3
+Melon,660,1.84,70.0,82.1,12.0,17.6,7.1
+Spotify,3000,3.93,16.3,30.5,4.2,2.3,0.1

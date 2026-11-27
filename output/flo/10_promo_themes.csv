@@ -1,0 +1,5 @@
+﻿theme,label,reviews,share_pct,promo_reviews,promo_avg_rating,promo_churn_pct
+charged_full,정가가 결제됨,8,38.1,21,1.0,23.8
+refund,환불 요구,8,38.1,21,1.0,23.8
+cancelled,동의 철회 시 즉시 취소,4,19.0,21,1.0,23.8
+channel,결제 경로(구글 인앱),3,14.3,21,1.0,23.8

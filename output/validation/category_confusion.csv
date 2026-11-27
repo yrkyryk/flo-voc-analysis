@@ -1,0 +1,11 @@
+﻿manual,account,billing,catalog,device,feature_ui,library,other,playback,praise,recommendation,support
+account,1,0,0,0,0,0,0,0,0,0,0
+billing,0,7,1,0,0,0,0,1,0,0,0
+catalog,0,0,6,0,1,0,0,0,0,2,0
+device,0,0,0,1,0,0,0,0,0,0,0
+feature_ui,0,0,1,4,18,4,0,0,1,4,0
+library,0,0,0,0,0,1,0,0,0,0,0
+other,0,0,1,0,2,0,4,1,1,0,1
+playback,1,0,1,0,0,0,0,20,0,0,0
+praise,0,0,0,0,0,0,1,0,13,0,0
+recommendation,0,0,0,0,0,0,0,0,0,1,0

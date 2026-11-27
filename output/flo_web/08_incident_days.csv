@@ -1,0 +1,12 @@
+day,negative_reviews,top_category,median_reply_hours,normal_day_reply_hours,times_slower
+2024-10-08,43,playback,378.4,45.1,8.4
+2025-09-16,8,feature_ui,11.5,45.1,0.3
+2025-04-23,7,playback,17.4,45.1,0.4
+2025-09-14,6,feature_ui,26.2,45.1,0.6
+2025-10-30,6,playback,8.0,45.1,0.2
+2026-02-09,6,playback,16.0,45.1,0.4
+2025-09-18,5,playback,11.8,45.1,0.3
+2026-02-08,5,playback,22.5,45.1,0.5
+2025-09-12,4,feature_ui,72.3,45.1,1.6
+2025-09-15,4,feature_ui,22.4,45.1,0.5
+2026-04-09,4,catalog,29.8,45.1,0.7

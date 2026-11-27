@@ -1,0 +1,4 @@
+key,value,note
+melon_support_excl_mma,12.5,"멜론 고객센터·운영 불만 언급률, 2026-10-30~31 시상식 논란 이틀 제외"
+quote_match_pct,100.0,"AI 근거 문구 3,666개 중 원문에 그대로 있는 비율"
+old100_main_complaint_pct,68.3,기존 수작업 100건의 가장 큰 불만과 같은 주제를 AI가 불만으로 뽑은 비율

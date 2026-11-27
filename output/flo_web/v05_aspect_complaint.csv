@@ -1,0 +1,37 @@
+app_name,theme,label,share_pct
+FLO,library,플레이리스트·보관함,16.1
+FLO,usability,UI·사용성,13.9
+FLO,stability,재생 안정성,13.1
+FLO,billing_price,결제·가격,11.7
+FLO,catalog,곡·콘텐츠,8.8
+FLO,lyrics,가사,8.0
+FLO,support,고객센터·운영,5.8
+FLO,discovery,추천·발견,5.8
+FLO,sound,음질,5.1
+FLO,ads,광고,4.4
+FLO,device,기기 연동,3.6
+FLO,free_tier,무료 이용 범위,0.7
+Melon,billing_price,결제·가격,21.3
+Melon,support,고객센터·운영,18.3
+Melon,stability,재생 안정성,15.2
+Melon,catalog,곡·콘텐츠,11.7
+Melon,usability,UI·사용성,9.1
+Melon,ads,광고,8.4
+Melon,library,플레이리스트·보관함,7.0
+Melon,device,기기 연동,4.3
+Melon,free_tier,무료 이용 범위,3.5
+Melon,sound,음질,3.0
+Melon,discovery,추천·발견,1.2
+Melon,lyrics,가사,0.9
+Spotify,ads,광고,12.7
+Spotify,stability,재생 안정성,10.1
+Spotify,free_tier,무료 이용 범위,9.7
+Spotify,usability,UI·사용성,5.5
+Spotify,library,플레이리스트·보관함,4.4
+Spotify,billing_price,결제·가격,4.3
+Spotify,catalog,곡·콘텐츠,3.0
+Spotify,lyrics,가사,2.6
+Spotify,discovery,추천·발견,2.5
+Spotify,support,고객센터·운영,1.2
+Spotify,sound,음질,1.2
+Spotify,device,기기 연동,1.0

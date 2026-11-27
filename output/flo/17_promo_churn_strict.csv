@@ -1,0 +1,3 @@
+﻿segment,reviews,churn_signal,churn_signal_pct,leaving_app,leaving_rate_pct,overall_leaving_rate_pct
+promo_billing,21,5,23.8,4,19.0,5.1
+other_billing,46,9,19.6,6,13.0,5.1

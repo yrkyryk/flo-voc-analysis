@@ -1,0 +1,3 @@
+﻿version,n,accuracy_pct,kappa,high_recall_pct,high_precision_pct
+before,100,62.0,0.4,32.1,90.0
+after,100,77.0,0.64,60.7,89.5

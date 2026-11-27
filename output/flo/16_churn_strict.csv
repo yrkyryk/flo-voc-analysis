@@ -1,0 +1,13 @@
+﻿category,reviews,churn_signal,leaving_app,leaving_rate_pct,share_of_leaving_pct,overall_leaving_rate_pct
+billing,67,14,10,14.9,20.8,5.1
+playback,188,8,8,4.3,16.7,5.1
+catalog,94,9,6,6.4,12.5,5.1
+library,82,9,6,7.3,12.5,5.1
+account,45,4,4,8.9,8.3,5.1
+feature_ui,161,7,4,2.5,8.3,5.1
+recommendation,48,5,4,8.3,8.3,5.1
+other,41,3,3,7.3,6.3,5.1
+support,14,3,2,14.3,4.2,5.1
+device,43,1,1,2.3,2.1,5.1
+ads,8,0,0,0.0,0.0,5.1
+praise,153,0,0,0.0,0.0,5.1

@@ -1,0 +1,4 @@
+app_name,reviews,mixed_pct,praise_only_pct,complaint_only_pct,no_topic_pct,complaint_in_4_5_star_pct,praise_in_1_2_star_pct
+FLO,137,6.6,9.5,70.8,13.1,55.6,0.0
+Melon,656,1.7,3.2,76.4,18.8,46.4,0.6
+Spotify,2982,6.8,19.3,37.4,36.5,23.2,4.4

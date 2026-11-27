@@ -1,0 +1,14 @@
+﻿review_id,app_name,missed,extra
+0a7c098f-b317-4ddc-962e-2c5abb909b17,FLO,,usability:complaint
+19e819ca-fcb8-4d83-b489-fe90b314a7c2,FLO,"usability:complaint,usability:praise",library:complaint
+00d0fb1c-2d45-4cf4-b321-e0a0750a1565,Melon,usability:praise,
+959ac713-0515-440f-9c0f-5550bfad15c0,Melon,usability:complaint,
+bfd6f155-7655-43cc-acc8-bb2de840bd58,Spotify,catalog:complaint,discovery:complaint
+4af518e4-8a60-4e2d-a400-45cf65553b4a,Spotify,,free_tier:complaint
+1599a5c8-12af-4a36-96c1-30189bde6024,FLO,,billing_price:praise
+7a385409-0033-4c9f-bf83-942a17209252,FLO,,usability:complaint
+2ecdf0b8-726a-472e-b08c-03aef3eee186,FLO,,catalog:praise
+0723e266-b2a8-4c6e-b0f5-7ffcfef8d143,Spotify,,catalog:complaint
+f9824e48-998c-4d31-9cc8-8867a22df371,FLO,,usability:complaint
+be68db08-03bc-4d1d-a52c-28f12ffd6678,Melon,usability:complaint,support:complaint
+6287b3f0-f845-4972-809f-dabce3366497,Spotify,,usability:complaint

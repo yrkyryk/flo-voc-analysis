@@ -1,0 +1,4 @@
+urgency,reviews,reply_rate_pct,median_hours,p90_hours,within_24h_pct
+high,133,97.7,43.3,378.5,28.7
+medium,396,96.7,42.1,103.0,29.1
+low,415,96.1,47.0,101.8,22.4

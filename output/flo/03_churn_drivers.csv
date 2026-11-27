@@ -1,0 +1,11 @@
+﻿category,churn_reviews,churn_share_pct,reviews,churn_rate_pct
+billing,14,22.2,67,20.9
+catalog,9,14.3,94,9.6
+library,9,14.3,82,11.0
+playback,8,12.7,188,4.3
+feature_ui,7,11.1,161,4.3
+recommendation,5,7.9,48,10.4
+account,4,6.3,45,8.9
+support,3,4.8,14,21.4
+other,3,4.8,41,7.3
+device,1,1.6,43,2.3

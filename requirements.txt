@@ -1,0 +1,6 @@
+pandas==2.2.3
+duckdb==1.5.5
+google-play-scraper==1.2.7
+pydantic==2.13.5
+anthropic==1.4.0
+pytest==9.1.1
