@@ -255,7 +255,11 @@
     <tr><td>결제 기획</td><td><b>첫 정상가 결제 5일 전 알림</b><br>금액, 결제일, 해지예약 버튼을 푸시로 보낸다. 해지예약이 가능한 기간(5 ~ 1일 전)과 맞춘다</td><td>정가 결제 불만 8건, 해지예약은 5 ~ 1일 전만 가능</td></tr>
     <tr><td>데이터</td><td><b>프로모션 기간 매주 추적</b><br>결제 리뷰 비중(목표 10% 이하)과 해지 리뷰 비중을 분석에 쓴 SQL로 매주 확인한다</td><td>3분기 20.8%, 평소 2 ~ 11%</td></tr>
   </table>
-  <figure><img src="img/flo_promo_mockup.png" alt="실제 프로모션 첫 화면과 제안 2단계 비교. 제안은 동전을 뒤집으면 정가 자동결제 9,240원, 구글 결제 시 혜택 없음, 재구매 불가, 해지예약 기간이 나오며 그 뒤에 결제 버튼이 열린다" style="width:66%;margin:0 auto"></figure>
+  <figure style="display:flex;gap:2%;align-items:flex-end;width:93%;margin:0 auto">
+    <img src="img/flo_promo_mockup.png" alt="실제 프로모션 첫 화면과 제안 2단계 비교. 제안 첫 화면의 버튼은 '동전 뒤집고 100원에 이용하기'이고, 동전을 뒤집으면 정가 자동결제 9,240원, 구글 결제 시 혜택 없음, 재구매 불가, 해지예약 기간이 나오며 그 뒤에 결제 버튼이 열린다" style="width:71%">
+    <img src="img/flo_coin_flip.gif" alt="제안 화면 애니메이션. 100원 동전이 뒤집히며 뒷면에 결제 전 확인할 조건 4가지가 나타나고, 버튼이 '확인했어요, 100원 결제'로 바뀐다" style="width:27%">
+  </figure>
+  <p class="cap" style="text-align:right;width:93%;margin:2px auto 0">오른쪽: 제안 화면이 움직이는 방식 (웹에서 재생)</p>
   <div class="grid2" style="align-items:start">
     <div>
       <h3>효과 측정</h3>
