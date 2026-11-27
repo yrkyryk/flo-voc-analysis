@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>FLO 앱 리뷰 VOC 분석 보고서</title>
+<style>
+  /* Layout: A4 portrait, one analysis stage per page; figure first, then a few key findings. */
+  :root {
+    --ink: #1f2430; --muted: #5f6673; --line: #dfe3e8; --soft: #f3f6fa;
+    --accent: #2e6db4; --accent-soft: #e8f0fa; --ok: #1f7a4d; --warn: #b4462f;
+    --font: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); font-size: 10pt; line-height: 1.6; background: #fff; }
+  .page { break-after: page; display: flex; flex-direction: column; gap: 10px; }
+  .page:last-child { break-after: auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .step { color: var(--accent); font-weight: 700; letter-spacing: .02em; }
+  h1 { font-size: 24pt; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 16pt; line-height: 1.35; margin: 4px 0 0; letter-spacing: -.01em; }
+  h3 { font-size: 11pt; margin: 6px 0 2px; }
+  p { margin: 0; }
+  .lead { font-size: 10.5pt; color: #3a4150; }
+  .muted { color: var(--muted); }
+  .cap { font-size: 8.5pt; color: var(--muted); }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { background: var(--soft); border-radius: 6px; padding: 10px 12px; }
+  .stat .k { font-size: 8.5pt; color: var(--muted); }
+  .stat .v { font-size: 19pt; font-weight: 700; color: var(--accent); line-height: 1.2; margin: 2px 0; }
+  .stat .d { font-size: 8.5pt; color: #3a4150; line-height: 1.45; }
+  .find { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .find li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+  .find li::before { content: "•"; color: var(--accent); font-weight: 700; }
+  .find b { font-weight: 700; }
+  .box { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  .hyp { background: var(--accent-soft); border-radius: 6px; padding: 10px 14px; font-size: 11pt; }
+  .quote { background: var(--soft); border-radius: 6px; padding: 8px 12px; font-size: 9pt; color: #3a4150; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 700; font-size: 8.5pt; background: var(--soft); }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .warn-t { color: var(--warn); font-weight: 700; }
+  .tight { gap: 6px; }
+  .tight table { font-size: 8.6pt; }
+  .tight th, .tight td { padding: 3px 8px; }
+  .tight h3 { margin: 2px 0 0; }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .flow div { border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 8.5pt; }
+  .flow b { display: block; color: var(--accent); font-size: 9.5pt; margin-bottom: 2px; }
+  pre { margin: 0; background: #f6f8fa; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-family: Consolas, monospace; font-size: 7.1pt; line-height: 1.45; white-space: pre-wrap; }
+  .tag { display: inline-block; font-family: Consolas, monospace; font-size: 7.8pt; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-right: 4px; }
+  .cover-meta td { border: 0; padding: 3px 0; }
+  .cover-meta td:first-child { color: var(--muted); width: 70px; }
+</style>
+</head>
+<body>
+
+<!-- 1. cover + one-page summary -->
+<section class="page">
+  <div class="top"><span>김유림 · 데이터 분석 포트폴리오</span><span>Google Play 리뷰 VOC 분석</span></div>
+  <div style="margin-top:18px">
+    <div class="step">PROJECT 01</div>
+    <h1>FLO 앱 리뷰 VOC 분석</h1>
+    <p class="lead" style="margin-top:6px">별점이 무너진 분기를 추적해, 결제 안내의 빈틈을 찾다</p>
+  </div>
+  <table class="cover-meta" style="width:auto;margin-top:6px">
+    <tr><td>기간</td><td>2026.11 (4일) · 개인 프로젝트</td></tr>
+    <tr><td>데이터</td><td>Google Play 리뷰 FLO 944건(2024.01 ~ 2026.11) + 멜론 · 스포티파이 6,000건</td></tr>
+    <tr><td>도구</td><td>Python(pandas, pytest) · DuckDB SQL · Claude(분류 · 추출)</td></tr>
+    <tr><td>결과물</td><td>VOC 분석 대시보드, SQL 쿼리 28개, 분류 · 검증 파이프라인, 테스트 91개</td></tr>
+    <tr><td>코드</td><td><a href="https://github.com/yrkyryk/flo-voc-analysis" style="color:var(--accent);text-decoration:none">github.com/yrkyryk/flo-voc-analysis</a></td></tr>
+  </table>
+
+  <h3 style="margin-top:14px">한 장 요약</h3>
+  <div class="grid3">
+    <div class="stat"><div class="k">찾아낸 변화</div><div class="v">2.15점</div><div class="d">2026년 3분기 평균 별점, 조사 기간 최저 (다른 분기 2.91점)</div></div>
+    <div class="stat"><div class="k">원인</div><div class="v">10 / 48건</div><div class="d">3분기 리뷰 중 결제 불만, 모두 1점. 하락폭의 30 ~ 40%를 설명</div></div>
+    <div class="stat"><div class="k">핵심 원인의 내용</div><div class="v">7 / 10건</div><div class="d">3분기 결제 불만 중 "첫달 100원" 프로모션 조건 오해</div></div>
+  </div>
+  <ul class="find" style="margin-top:6px">
+    <li><span><b>품질 문제가 아니다.</b> 같은 분기 재생 오류 리뷰는 오히려 줄었고(20.5% → 8.3%), 경쟁사 멜론 · 스포티파이는 별점이 올랐다.</span></li>
+    <li><span><b>조건은 이미 화면에 있다, 다만 아래에.</b> 고객센터 FAQ 280번과 프로모션 화면 하단 유의사항에 정가 자동결제, 구글 결제 시 9,900원, 재구매 불가가 모두 적혀 있다. 그런데 첫 화면에는 "첫 달 100원"과 결제 버튼만 크게 보이고, 정가 조건은 스크롤 아래 12개 항목 속에 있다.</span></li>
+    <li><span><b>결제 불만은 음원 앱 공통이지만 시점이 다르다.</b> FLO는 가입할 때(프로모션), 멜론은 해지할 때 불만이 생긴다. 고칠 곳은 결제 전체가 아니라 FLO의 프로모션 첫 화면이다.</span></li>
+  </ul>
+
+  <h3 style="margin-top:8px">분석 흐름</h3>
+  <div class="flow">
+    <div><b>① EDA</b>불만 유형, 이탈 신호, 분기별 별점을 훑음</div>
+    <div><b>② 변화 발견</b>3분기만 별점 급락, 결제 비중 최고</div>
+    <div><b>③ 심층 분석</b>결제 리뷰 본문과 CX 답변까지 읽음</div>
+    <div><b>④ 가설 검증</b>예측 5개, 다른 원인 후보 5개</div>
+    <div><b>⑤ 액션</b>결제 전 안내, 정가 전환 알림, 매주 추적</div>
+  </div>
+
+  <h3 style="margin-top:8px">제안</h3>
+  <table>
+    <tr><th style="width:80px">담당</th><th>실행안</th><th style="width:170px">추적 지표</th></tr>
+    <tr><td>결제 기획</td><td>하단 유의사항 중 정가 자동결제 · 구글 결제 9,900원 · 재구매 불가 3가지를 결제 버튼 위로</td><td>결제 리뷰 비중 10% 이하</td></tr>
+    <tr><td>결제 기획</td><td>첫 정상가 결제 5일 전, 금액 · 결제일 · 해지예약 버튼을 푸시로 알림</td><td>정가 결제 불만 수</td></tr>
+    <tr><td>데이터</td><td>분석에 쓴 SQL을 프로모션 기간 매주 실행, 개선 전후 비교</td><td>결제 리뷰 별점, 해지 리뷰 비중</td></tr>
+  </table>
+</section>
+
+<!-- 2. design: data, method, AI validation -->
+<section class="page">
+  <div class="top"><span class="step">분석 설계</span><span>FLO 앱 리뷰 VOC 분석</span></div>
+  <h2>공개 리뷰를 VOC 데이터로 바꾸고, AI 분류를 사람이 검증했다</h2>
+  <p class="lead">질문: <b>리뷰에서 가장 크게 변한 것은 무엇이고, 왜 변했나. CX팀은 그에 맞게 응대하고 있나.</b></p>
+
+  <h3>데이터와 처리 과정</h3>
+  <table>
+    <tr><th style="width:100px">단계</th><th>내용</th><th style="width:150px">결과</th></tr>
+    <tr><td>수집</td><td>google-play-scraper로 FLO · 멜론 · 스포티파이 리뷰 수집. 작성자 이름과 프로필은 수집 시점에 삭제</td><td class="num">7,000건</td></tr>
+    <tr><td>정제 · 적재</td><td>2024년 이전, 빈 리뷰, 중복 제거 후 DuckDB 적재. 정제 함수는 pytest로 테스트</td><td class="num">FLO 944건 · 전체 6,944건</td></tr>
+    <tr><td>AI 분류</td><td>Claude가 리뷰마다 유형(12종) · 감성 · 긴급도 · 이탈 신호를 JSON 스키마로 분류</td><td class="num">6,944건</td></tr>
+    <tr><td>칭찬 · 불만 추출</td><td>한 리뷰 속 칭찬과 불만을 주제별로 모두 추출, 근거 문구도 함께 저장</td><td class="num">경쟁 비교 기간 3,775건</td></tr>
+    <tr><td>SQL 분석</td><td>CTE, 윈도 함수, FILTER, 중앙값 · 분위수로 탐색 → 가설 검증 (+ 순열 검정)</td><td class="num">쿼리 28개</td></tr>
+  </table>
+
+  <h3>AI 분류 검증: 같은 리뷰를 직접 분류해 AI와 비교했다</h3>
+  <div class="grid3">
+    <div class="box"><b>① 리뷰를 무작위로 뽑는다</b><p class="cap" style="margin-top:4px">주요 라벨 100건, 칭찬 · 불만 추출 50건</p></div>
+    <div class="box"><b>② AI 결과를 보기 전에 직접 분류한다</b><p class="cap" style="margin-top:4px">흔들린 기준 4가지를 먼저 확정하고 34건 다시 맞춤</p></div>
+    <div class="box"><b>③ 같은 리뷰에서 AI 답과 비교한다</b><p class="cap" style="margin-top:4px">몇 건이 같은 답인지 센다</p></div>
+  </div>
+  <table>
+    <tr><th style="width:112px">AI가 판단한 것</th><th>무엇을 보나</th><th style="width:150px">나와 같은 답</th><th style="width:190px">그래서 어떻게 썼나</th></tr>
+    <tr><td><b>이탈 신호</b></td><td>해지 · 탈퇴하겠다는 말이 있나 (구독 해지 문의도 포함)</td><td class="num"><b>100건 중 98건</b></td><td>사용. 해지 문의를 빼고 앱 이탈 표현이 있는 리뷰만 다시 셈 (3쪽)</td></tr>
+    <tr><td><b>감성</b></td><td>긍정 · 부정 · 중립</td><td class="num"><b>100건 중 88건</b></td><td>그대로 사용</td></tr>
+    <tr><td><b>불만 유형</b></td><td>12개 유형 중 무엇인가 (결제, 재생 오류 등)</td><td class="num"><b>100건 중 72건</b></td><td>비중은 방향성으로 해석. 틀린 건 대부분 "기능 · UI" 경계</td></tr>
+    <tr><td><b>긴급도</b></td><td>바로 대응해야 하나 (높음 · 보통 · 낮음)</td><td class="num"><b>62건 → 보정 후 77건</b></td><td>AI가 한 단계 낮게 봄 → 규칙으로 보정</td></tr>
+    <tr><td><b>칭찬 · 불만 뽑기</b></td><td>한 리뷰 속 칭찬과 불만을 모두 (예: 음질 칭찬 + 광고 불만)</td><td class="num"><b>AI가 뽑은 것 81% 맞음<br>내가 뽑은 것 89% 찾음</b></td><td>참고용 (본문 비교는 키워드 기준)</td></tr>
+  </table>
+  <p class="cap"><b>추가 확인</b> AI가 근거로 든 리뷰 문구 3,666개가 모두 원문에 그대로 있었다. 근거를 지어내지 않았다는 뜻이다.</p>
+</section>
+
+<!-- 3. EDA -->
+<section class="page">
+  <div class="top"><span class="step">① EDA · 전체를 훑다</span><span>FLO 앱 리뷰 VOC 분석</span></div>
+  <h2>가장 많은 불만은 재생 오류, 이탈을 부르는 불만은 결제</h2>
+  <p class="lead">리뷰 944건의 유형별 비중을, 앱을 떠나겠다는 리뷰(탈퇴 · 삭제 · 다른 앱으로 간다, 해지 문의 제외) 안의 비중과 나란히 놓았다.</p>
+  <figure><img src="img/flo_eda_strict.png" alt="불만 유형별 전체 리뷰 중 비중과 앱 이탈 리뷰 중 비중. 결제는 7.1%지만 앱 이탈 리뷰의 20.8%" style="width:80%;margin:0 auto"></figure>
+  <div class="grid3">
+    <div class="stat"><div class="k">공식 답변율</div><div class="v">96.6%</div><div class="d">거의 모든 리뷰에 답변</div></div>
+    <div class="stat"><div class="k">답변까지 걸린 시간</div><div class="v">44시간</div><div class="d">중앙값, 긴급도와 무관</div></div>
+    <div class="stat"><div class="k">결제 리뷰의 앱 이탈률</div><div class="v">14.9%</div><div class="d">전체 평균 5.1%의 3배</div></div>
+  </div>
+  <ul class="find">
+    <li><span><b>많은 것과 위험한 것은 다르다.</b> 재생 오류는 전체의 20%로 가장 많지만, 결제는 7%뿐인데 앱 이탈 리뷰의 21%를 차지한다.</span></li>
+    <li><span><b>해지 문의는 뺐다.</b> AI가 단 이탈 신호에는 "해지하겠다"는 구독 문의도 들어 있어 결제 리뷰에 유리할 수 있다. 그래서 탈퇴 · 삭제 · 다른 앱으로 간다는 표현이 있는 리뷰만 셌다(키워드 기준).</span></li>
+    <li><span>이 결과를 들고 시간 축으로 넘어가, <b>어느 시점에 무엇이 변했는지</b> 분기별로 다시 훑었다.</span></li>
+  </ul>
+  <p><span class="tag">01_category_overview.sql · SUM() OVER ()</span><span class="tag">03_churn_drivers.sql · COUNT(*) FILTER</span><span class="tag">16_churn_strict.sql · 엄격 기준</span></p>
+</section>
+
+<!-- 4. change + deep dive 1 -->
+<section class="page">
+  <div class="top"><span class="step">② 변화 발견 → ③ 심층 분석 1</span><span>FLO 앱 리뷰 VOC 분석</span></div>
+  <h2>3분기만 별점이 무너졌고, 결제 리뷰를 빼면 일부 회복된다</h2>
+  <figure><img src="img/flo_quarterly.png" alt="분기별 평균 별점과 결제 리뷰 비중. 2026년 3분기 별점 2.15로 최저, 결제 비중 21%로 최고" style="width:72%"></figure>
+  <p class="cap">별점이 가장 낮은 분기(2.15점)와 결제 비중이 가장 높은 분기(20.8%)가 정확히 겹친다. 이 분기를 파고들었다.</p>
+  <figure><img src="img/flo_dip_combo.png" alt="3분기 평균 별점을 결제 리뷰가 있을 때와 없을 때 비교하고, 유형별 리뷰 비중 변화를 함께 보여주는 차트" style="width:76%"></figure>
+  <ul class="find">
+    <li><span><b>3분기 리뷰 48건 중 10건이 결제 불만이고, 모두 1점.</b> 1점 리뷰 3개 중 1개(38%)가 결제였다. 다른 분기에는 13%.</span></li>
+    <li><span><b>기능 · UI도 두 번째 요인</b>이다(별점 3.3 → 1.8). 다만 5건이 위젯, 로딩 화면, 이름 표시처럼 제각각이라 하나의 원인으로 묶이지 않는다.</span></li>
+  </ul>
+  <p class="cap">"다른 분기"는 3분기를 뺀 나머지 11개 분기(3분기 이전만 보면 2.90점). <span class="tag">09_quarterly_rating.sql</span><span class="tag">12_dip_without_billing.sql</span><span class="tag">06_rating_dip_2026q3.sql</span></p>
+</section>
+
+<!-- 5. deep dive 2 -->
+<section class="page">
+  <div class="top"><span class="step">③ 심층 분석 2 · 결제 불만 안을 보다</span><span>FLO 앱 리뷰 VOC 분석</span></div>
+  <h2>결제 불만의 핵심은 "첫달 100원" 조건을 몰랐다는 것</h2>
+  <p class="lead">결제 리뷰 본문과, 그 리뷰에 달린 CX팀 공식 답변을 직접 읽었다.</p>
+  <figure><img src="img/flo_promo.png" alt="결제 리뷰 중 100원 언급 비율이 2026년 하반기 57%, 프로모션 리뷰 21건의 불만은 정가 결제와 환불 요구가 가장 많음"></figure>
+  <div class="grid3">
+    <div class="stat"><div class="k">프로모션 리뷰 평균 별점</div><div class="v">1.00점</div><div class="d">21건 전부 1점</div></div>
+    <div class="stat"><div class="k">앱 이탈</div><div class="v">19.0%</div><div class="d">다른 결제 리뷰 13.0%</div></div>
+    <div class="stat"><div class="k">고객센터 안내로 끝난 답변</div><div class="v">21 / 21건</div><div class="d">FAQ 280번 연결 0건</div></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>고객의 말</h3>
+      <div class="quote">"첫구매 100원짜리 이용권을 구매했는데 9,900원이 결제됐네요"</div>
+      <div class="quote" style="margin-top:6px">"FLO 앱에서만 첫달 100원인데 구글 앱으로 자동결제되어 할인 못 받음"</div>
+    </div>
+    <div>
+      <h3>무엇을 뜻하나</h3>
+      <p>불만은 상품 결함이 아니라 <b>정가 전환, 동의 철회 시 즉시 취소, 결제 경로별 혜택 차이</b>를 결제 전에 몰랐다는 것이다. 이 조건은 FAQ 280번과 프로모션 화면 하단 유의사항에 <b>이미 적혀 있다</b>. 다만 첫 화면에는 할인 금액과 결제 버튼만 크게 보여, 조건을 읽기 전에 결제할 수 있다. 불만이 생긴 뒤의 답변으로는 늦고, 핵심 조건을 <b>결제 버튼 위</b>로 올려야 막을 수 있다.</p>
+    </div>
+  </div>
+  <p><span class="tag">07_promo_billing.sql · LIKE</span><span class="tag">10_promo_themes.sql · regexp_matches</span><span class="tag">11_promo_replies.sql</span></p>
+</section>
+
+<!-- 6. hypothesis -->
+<section class="page tight">
+  <div class="top"><span class="step">④ 가설과 검증</span><span>FLO 앱 리뷰 VOC 분석</span></div>
+  <h2>결제 불만은 3분기 하락의 가장 큰 단일 원인, 다만 전부는 아니다</h2>
+  <p class="cap"><b>가설이 나온 과정</b> 3분기 별점 급락 → 같은 분기 결제 비중 최고 → 결제 리뷰 10건 중 7건이 "첫 달 100원" 조건</p>
+  <div class="hyp"><b>주가설</b> 3분기 별점 하락의 가장 큰 원인은 "첫 달 100원" 조건을 몰라서 생긴 <b>결제 불만</b>이다</div>
+  <h3>가설이 맞다면 보여야 할 것</h3>
+  <table>
+    <tr><th style="width:205px">예측</th><th>결과</th><th style="width:112px">판정</th></tr>
+    <tr><td>하락이 우연이 아니다</td><td>이전 2.90점 → 3분기 2.15점, 우연일 확률 0.2%</td><td><span class="ok">지지</span></td></tr>
+    <tr><td>결제가 하락폭을 가장 많이 설명</td><td>결제 비중이 평소(6.2%)였다면 2.36점, 하락폭 0.75점 중 약 0.2 ~ 0.3점</td><td><span class="warn-t">최대, 전부는 아님</span></td></tr>
+    <tr><td>결제 불만은 조건 오해다</td><td>3분기 결제 불만 10건 중 7건이 100원 조건</td><td><span class="ok">지지</span></td></tr>
+    <tr><td>프로모션 불만 많은 달에 별점 낮음</td><td>7월 3건 · 2.33점, 9월 3건 · 2.00점, 10월 0건 · 3.08점</td><td><span class="ok">대체로 지지</span></td></tr>
+    <tr><td>불만이 줄면 별점이 오른다</td><td>4분기 결제 불만 10 → 4건, 별점 3.10점(우연일 확률 0.5%), 11월에도 2건</td><td><span class="ok">지지</span></td></tr>
+  </table>
+  <h3>다른 원인 후보: 이게 원인이라면 주가설은 틀린다</h3>
+  <table>
+    <tr><th style="width:205px">다른 원인 후보</th><th>확인한 것</th><th style="width:112px">판정</th></tr>
+    <tr><td>품질 악화</td><td>재생 오류 비중 21.4% → 8.3%, 오히려 감소</td><td>기각</td></tr>
+    <tr><td>업계 전반 · 계절</td><td>같은 분기 FLO -0.65점, 멜론 +0.08점, 스포티파이 +0.19점</td><td>기각</td></tr>
+    <tr><td>특정 업데이트 버전</td><td>26.70 ~ 26.92 여러 버전에 고르게 분포, 가장 많은 버전도 10건</td><td>기각</td></tr>
+    <tr><td>신규 유입의 기대 차이</td><td>"처음 써본다 · 옮겨왔다" 표현 6.3%, 이전 5.7%</td><td>기각</td></tr>
+    <tr><td>작은 표본의 우연</td><td>첫 번째 예측 참고</td><td>기각</td></tr>
+  </table>
+  <h3>남은 하락: 3분기 별점 변화를 유형별로 나누면</h3>
+  <figure><img src="img/flo_contrib.png" alt="3분기 평균 별점 변화의 유형별 기여. 결제 -0.33점, 기능·UI -0.19점, 칭찬 감소 -0.12점, 음원 -0.10점, 보관함 -0.10점, 재생 오류 +0.08점" style="width:70%"></figure>
+  <p class="cap">결제를 양쪽에서 빼도 3분기가 0.52점 낮다(우연일 확률 3%). 결제 다음은 칭찬 감소와 기능 · 음원 · 보관함 리뷰의 별점 하락인데, 위젯, 가사 누락, 플레이리스트 버그로 흩어져 하나의 원인으로 묶이지 않는다. 유의확률은 순열 검정(20,000회).</p>
+  <div class="box"><b>결론</b> 주가설은 "유일한 원인"이 아니라 <b>"가장 큰 단일 원인"</b>으로 지지된다. 하락폭의 약 30 ~ 40%를 설명하고 다른 원인 후보 5개는 모두 기각됐다. 3분기 48건으로 표본이 작아, 다음 프로모션 기간에 같은 쿼리로 다시 확인한다.</div>
+  <p><span class="tag">src/hypothesis_tests.py</span><span class="tag">13_q3_by_version.sql</span><span class="tag">14_monthly_promo_rating.sql</span><span class="tag">15_newcomer_mentions.sql</span><span class="tag">c04_quarter_control.sql</span></p>
+</section>
+
+<!-- 7. competitors -->
+<section class="page">
+  <div class="top"><span class="step">경쟁사와 비교한 결제 불만</span><span>FLO 앱 리뷰 VOC 분석</span></div>
+  <h2>결제 불만은 세 앱 공통, FLO만 가입할 때 몰린다</h2>
+  <p class="lead">결제 불만이 FLO만의 문제인지, 어느 순간에 생기는지 보려고 세 앱 리뷰가 모두 있는 2026-04-28 이후 리뷰를 비교했다.</p>
+  <div class="grid2" style="align-items:start">
+    <figure><img src="img/flo_billing_timing.png" alt="위: 부정 리뷰 중 결제 비중 FLO 18.5%, 멜론 18.1%, 스포티파이 14.9%. 아래: 결제 리뷰 속 불만 내용. FLO는 프로모션 조건 53%, 멜론은 해지 어려움 26%"></figure>
+    <ul class="find">
+      <li><span><b>결제 불만은 세 앱 공통.</b> 부정 리뷰 중 결제 비중이 FLO 18.5%, 멜론 18.1%, 스포티파이 14.9%로 비슷하다.</span></li>
+      <li><span><b>FLO는 가입할 때 불만.</b> 결제 리뷰의 53%가 프로모션 조건이다(멜론 8%, 스포티파이 10%).</span></li>
+      <li><span><b>멜론은 떠날 때 불만.</b> 결제 리뷰의 26%가 해지 어려움이다(FLO 7%).</span></li>
+      <li><span>그래서 고칠 곳은 결제 전체가 아니라 <b>FLO의 프로모션 첫 화면</b>이다.</span></li>
+    </ul>
+  </div>
+  <p class="cap">불만 내용은 결제 리뷰 안의 키워드 기준이며 한 리뷰가 여러 항목에 걸릴 수 있다. 이 기간 결제 리뷰는 FLO 15건, 멜론 102건, 스포티파이 169건으로 FLO 수치는 방향성으로 해석. <span class="tag">c02_negative_mix.sql</span><span class="tag">c05_billing_themes.sql</span></p>
+</section>
+
+<!-- 8. actions + limits -->
+<section class="page">
+  <div class="top"><span class="step">⑤ 액션 아이템</span><span>FLO 앱 리뷰 VOC 분석</span></div>
+  <h2>결제 전에 보여주고, 정가 전환 전에 알리고, 매주 추적한다</h2>
+  <table>
+    <tr><th style="width:72px">담당</th><th>실행안</th><th style="width:190px">근거</th></tr>
+    <tr><td>결제 기획</td><td><b>결제 전 한 화면 안내</b><br>하단 유의사항의 정가 자동결제(9,240원) · 구글 결제 9,900원 · 재구매 불가를 결제 버튼 위로 올린다 (아래 그림)</td><td>결제가 하락폭의 30 ~ 40%, 불만 1위 정가 결제 8건</td></tr>
+    <tr><td>결제 기획</td><td><b>첫 정상가 결제 5일 전 알림</b><br>금액, 결제일, 해지예약 버튼을 푸시로 보낸다. 해지예약이 가능한 기간(5 ~ 1일 전)과 맞춘다</td><td>정가 결제 불만 8건, 해지예약은 5 ~ 1일 전만 가능</td></tr>
+    <tr><td>데이터</td><td><b>프로모션 기간 매주 추적</b><br>결제 리뷰 비중(목표 10% 이하)과 해지 리뷰 비중을 분석에 쓴 SQL로 매주 확인한다</td><td>3분기 20.8%, 평소 2 ~ 11%</td></tr>
+  </table>
+  <figure><img src="img/flo_promo_mockup.png" alt="실제 프로모션 첫 화면과 제안 2단계 비교. 제안은 동전을 뒤집으면 정가 자동결제 9,240원, 구글 결제 시 혜택 없음, 재구매 불가, 해지예약 기간이 나오며 그 뒤에 결제 버튼이 열린다" style="width:66%;margin:0 auto"></figure>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3>효과 측정</h3>
+      <p>개선 전후로 결제 리뷰 비중, 결제 리뷰 별점, 프로모션 관련 상담 문의 수를 같은 쿼리로 비교한다.</p>
+    </div>
+    <div>
+      <h3>같은 방법으로 찾은 다음 과제</h3>
+      <ul class="find">
+        <li><span>업데이트 직후 재생 오류 급증(26.20 버전 리뷰의 89.7%) → 배포 후 72시간 모니터링</span></li>
+        <li><span>긴급 리뷰도 답변 순서가 같음(늦은 상위 10% 378시간) → AI + 규칙으로 긴급 리뷰 먼저</span></li>
+        <li><span>추천 다양성 개선</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <b>한계</b>
+      <ul class="find" style="margin-top:4px;font-size:9pt">
+        <li><span>Google Play 리뷰만 사용, 리뷰는 불만 고객이 더 많이 남긴다</span></li>
+        <li><span>3분기 48건, 프로모션 21건 등 작은 표본은 방향성으로 해석</span></li>
+        <li><span>같은 데이터에서 찾고 검증한 탐색적 분석, 다음 기간 재확인 필요</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <b>배운 점</b>
+      <ul class="find" style="margin-top:4px;font-size:9pt">
+        <li><span>AI 결과는 쓰기 전에 검증해야 하고, 그 전에 사람 기준부터 일관돼야 한다</span></li>
+        <li><span>"많은 불만"과 "위험한 불만"은 다르다. 이탈 리뷰와 시간 축을 함께 봐야 보인다</span></li>
+        <li><span>계산값보다 리뷰 개수와 별점으로 말할 때 결론이 더 잘 전달된다</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">코드 · SQL · 테스트: <a href="https://github.com/yrkyryk/flo-voc-analysis" style="color:var(--accent);text-decoration:none">github.com/yrkyryk/flo-voc-analysis</a> · VOC 분석 대시보드: https://claude.ai/artifact/1dL9R1qji3zHBuH8LVCNSo</p>
+</section>
+
+</body>
+</html>
