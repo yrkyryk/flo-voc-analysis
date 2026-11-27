@@ -2,6 +2,7 @@
 
 Google Play 리뷰로 재현한 CX 분석입니다. FLO 리뷰 944건을 훑다 **2026년 3분기 별점 급락**을 발견했고, SQL로 원인을 **"첫달 100원" 프로모션 조건 안내**로 좁혀 CX 액션을 제안했습니다. 멜론, 스포티파이 리뷰 6,000건으로 원인을 교차 확인했고, AI(Claude) 분류 결과는 직접 라벨링한 150건으로 검증했습니다.
 
+- **보고서**: [yrkyryk.github.io/flo-voc-analysis](https://yrkyryk.github.io/flo-voc-analysis/) (A4 보고서, 로그인 없이 열람)
 - **인터랙티브 대시보드**: [claude.ai 공유 링크](https://claude.ai/artifact/1dL9R1qji3zHBuH8LVCNSo)
 
 ## 분석 흐름과 결과
