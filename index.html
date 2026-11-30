@@ -57,6 +57,8 @@
   .tag { display: inline-block; font-family: Consolas, monospace; font-size: 7.8pt; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-right: 4px; }
   .cover-meta td { border: 0; padding: 3px 0; }
   .cover-meta td:first-child { color: var(--muted); width: 70px; }
+  /* Print only: pages that run a few lines past one A4 sheet are scaled to fit. */
+  @media print { .fit { zoom: .93; } }
   /* Screen only: show each A4 page as a centered sheet so lines and charts stay readable. */
   @media screen {
     body { background: #eef1f5; padding: 32px 16px; font-size: 14.5px; }
@@ -130,7 +132,7 @@
     <tr><td>수집</td><td>google-play-scraper로 FLO · 멜론 · 스포티파이 리뷰 수집. 작성자 이름과 프로필은 수집 시점에 삭제</td><td class="num">7,000건</td></tr>
     <tr><td>정제 · 적재</td><td>2024년 이전, 빈 리뷰, 중복 제거 후 DuckDB 적재. 정제 함수는 pytest로 테스트</td><td class="num">FLO 944건 · 전체 6,944건</td></tr>
     <tr><td>AI 분류</td><td>Claude가 리뷰마다 유형(12종) · 감성 · 긴급도 · 이탈 신호를 JSON 스키마로 분류</td><td class="num">6,944건</td></tr>
-    <tr><td>칭찬 · 불만 추출</td><td>한 리뷰 속 칭찬과 불만을 주제별로 모두 추출, 근거 문구도 함께 저장</td><td class="num">경쟁 비교 기간 3,775건</td></tr>
+    <tr><td>칭찬 · 불만 추출</td><td>한 리뷰 속 칭찬과 불만을 주제별로 모두 추출, 근거 문구도 함께 저장</td><td class="num">경쟁 비교 기간 3,798건</td></tr>
     <tr><td>SQL 분석</td><td>CTE, 윈도 함수, FILTER, 중앙값 · 분위수로 탐색 → 가설 검증 (+ 순열 검정)</td><td class="num">쿼리 28개</td></tr>
   </table>
 
@@ -148,7 +150,7 @@
     <tr><td><b>긴급도</b></td><td>바로 대응해야 하나 (높음 · 보통 · 낮음)</td><td class="num"><b>62건 → 보정 후 77건</b></td><td>AI가 한 단계 낮게 봄 → 규칙으로 보정</td></tr>
     <tr><td><b>칭찬 · 불만 뽑기</b></td><td>한 리뷰 속 칭찬과 불만을 모두 (예: 음질 칭찬 + 광고 불만)</td><td class="num"><b>AI가 뽑은 것 81% 맞음<br>내가 뽑은 것 89% 찾음</b></td><td>참고용 (본문 비교는 키워드 기준)</td></tr>
   </table>
-  <p class="cap"><b>추가 확인</b> AI가 근거로 제시한 리뷰 문구 3,666개 모두 원문에 그대로 있음</p>
+  <p class="cap"><b>추가 확인</b> AI가 근거로 제시한 리뷰 문구 3,695개 모두 원문에 그대로 있음</p>
 </section>
 
 <!-- 3. EDA -->
@@ -210,7 +212,7 @@
 </section>
 
 <!-- 6. hypothesis -->
-<section class="page tight">
+<section class="page tight fit">
   <div class="top"><span class="step">가설 검증</span><span>FLO 앱 리뷰 VOC 분석</span></div>
   <h2>5. 가설 검증</h2>
   <p class="cap"><b>가설 도출</b> 3분기 별점 급락 → 같은 분기 결제 비중 최고 → 결제 리뷰 10건 중 7건이 "첫 달 100원" 조건</p>
@@ -259,7 +261,7 @@
 </section>
 
 <!-- 8. actions + limits -->
-<section class="page">
+<section class="page fit">
   <div class="top"><span class="step">개선 제안</span><span>FLO 앱 리뷰 VOC 분석</span></div>
   <h2>7. 개선 제안</h2>
   <table>
